@@ -262,7 +262,3 @@ poetry run python -m tools.seed_demo     # демо-данные для пров
   line-length 100): `poetry run ruff check app`;
 - Стиль docstring'ов в проекте: со строчной буквы, без точки в конце;
 - Тесты (в процессе): `pytest`, `pytest-asyncio`, `httpx` - в dev-группе Poetry.
-
-## Лицензия
-
-Частный проект. Распространение без разрешения автора не допускается.
