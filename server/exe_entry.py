@@ -1,19 +1,31 @@
+import asyncio
+import sys
+
 import uvicorn
 
+from app.config import Settings, get_settings
 from app.main import app
 
 
 def main() -> None:
-    from app.config import get_settings
+    settings: Settings = get_settings()
+    host: str = settings.server_host
+    port: int = int(settings.server_port)
 
-    s = get_settings()
-    uvicorn.run(
+    if sys.platform != "win32":
+        uvicorn.run(app, host=host, port=port, log_level="info", access_log=True)
+        return
+
+    config: uvicorn.Config = uvicorn.Config(
         app,
-        host=s.server_host,
-        port=int(s.server_port),
+        host=host,
+        port=port,
         log_level="info",
         access_log=True,
+        loop="none",
     )
+    server: uvicorn.Server = uvicorn.Server(config)
+    asyncio.run(server.serve(), loop_factory=asyncio.SelectorEventLoop)
 
 
 if __name__ == "__main__":
